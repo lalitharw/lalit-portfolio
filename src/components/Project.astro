@@ -1,0 +1,41 @@
+---
+import "../styles/global.css"
+import ProjectCard from "./ProjectCard.astro"
+
+interface ProjectItem {
+    title: string;
+    description: string;
+    tags: string[],
+    link: string
+}
+
+const projects: ProjectItem[] = [
+    {
+        title: "Zipstep",
+        description: "Fitness tracker that records GPS walks and draws the route on a Leaflet map. React and Laravel.",
+        tags: ["React Native", "MapLibre", "TypeScript"],
+        link: "https://github.com",
+    },
+    {
+        title: "Zipstep",
+        description: "Fitness tracker that records GPS walks and draws the route on a Leaflet map. React and Laravel.",
+        tags: ["React Native", "MapLibre", "TypeScript"],
+        link: "https://github.com",
+    }
+]
+---
+
+<div class="py-5">
+   <h3 class="text-[28px] font-bold">Things I've build</h3>
+   <div class="md:grid grid-cols-2 gap-10 py-6">
+   {
+    projects.map((project) => (
+        <ProjectCard title={project.title}
+        description={project.description}
+        tags={project.tags}
+        link={project.link}
+        />
+    ))
+   }
+   </div>
+</div>
