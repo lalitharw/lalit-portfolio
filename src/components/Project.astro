@@ -3,39 +3,37 @@ import "../styles/global.css"
 import ProjectCard from "./ProjectCard.astro"
 
 interface ProjectItem {
-    title: string;
-    description: string;
-    tags: string[],
-    link: string
+	title: string;
+	description: string;
+	tags: string[];
+	link: string;
 }
 
 const projects: ProjectItem[] = [
-    {
-        title: "Zipstep",
-        description: "Fitness tracker that records GPS walks and draws the route on a Leaflet map. React and Laravel.",
-        tags: ["React Native", "MapLibre", "TypeScript"],
-        link: "https://github.com",
-    },
-    {
-        title: "Zipstep",
-        description: "Fitness tracker that records GPS walks and draws the route on a Leaflet map. React and Laravel.",
-        tags: ["React Native", "MapLibre", "TypeScript"],
-        link: "https://github.com",
-    }
-]
+	{
+		title: "Zipstep",
+		description: "A walking and running tracker that records GPS routes, even offline, and draws them on a map.",
+		tags: ["React Native", "Expo", "Mapbox", "Laravel"],
+		link: "https://github.com/lalitharw",
+	}
+];
 ---
 
-<div class="py-5">
-   <h3 class="text-[28px] font-bold">Things I've build</h3>
-   <div class="md:grid grid-cols-2 gap-10 py-6">
-   {
-    projects.map((project) => (
-        <ProjectCard title={project.title}
-        description={project.description}
-        tags={project.tags}
-        link={project.link}
-        />
-    ))
-   }
-   </div>
-</div>
+<section id="projects" aria-labelledby="projects-title" class="py-10 sm:py-14 lg:py-20">
+	<header class="max-w-2xl">
+		<h2 id="projects-title" class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+			Things I’ve built
+		</h2>
+		<p class="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">
+			Apps and the infrastructure that runs them.
+		</p>
+	</header>
+
+	<ul class="mt-8 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 md:gap-6 lg:mt-10 lg:gap-8">
+		{projects.map((project) => (
+			<li class="min-w-0">
+				<ProjectCard {...project} />
+			</li>
+		))}
+	</ul>
+</section>
